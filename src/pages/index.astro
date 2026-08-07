@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { SITE, CATEGORIES } from '../consts';
+
+const allPosts = (await getCollection('news', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+const featured = allPosts.filter((p) => p.data.featured).slice(0, 1);
+const leadPost = featured[0] ?? allPosts[0];
+const recent = allPosts.filter((p) => p.id !== leadPost?.id).slice(0, 6);
+const byCategory = (cat: keyof typeof CATEGORIES) =>
+  allPosts.filter((p) => p.data.category === cat).slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero container">
+    <div class="hero-content">
+      <h1 class="hero-title">Langit teknologi &amp; web3 Indonesia</h1>
+      <p class="hero-subtitle">
+        Ringkasan harian berita teknologi, AI, dan web3 — dikurasi untuk pembaca Indonesia.
+      </p>
+      <div class="hero-actions">
+        <a href="/news" class="btn btn-primary">Baca berita terbaru</a>
+        <a href="#kategori" class="btn btn-ghost">Jelajahi kategori</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    leadPost && (
+      <section class="lead-section container">
+        <h2 class="section-label">Sorotan</h2>
+        <PostCard post={leadPost} featured />
+        <AdSlot slot="header" label="Iklan utama" />
+      </section>
+    )
+  }
+
+  {
+    recent.length > 0 && (
+      <section class="recent-section container">
+        <h2 class="section-label">Berita terbaru</h2>
+        <div class="post-grid">
+          {recent.map((post) => <PostCard post={post} />)}
+        </div>
+        <div class="section-cta">
+          <a href="/news" class="btn btn-ghost">Lihat semua →</a>
+        </div>
+      </section>
+    )
+  }
+
+  <Newsletter />
+
+  <section id="kategori" class="categories-section container">
+    <h2 class="section-label">Kategori</h2>
+    <div class="categories-grid">
+      {
+        Object.entries(CATEGORIES).map(([slug, cat]) => {
+          const posts = byCategory(slug as keyof typeof CATEGORIES);
+          return (
+            <div class="category-card" style={`--cat-color: ${cat.color}`}>
+              <h3 class="category-title">
+                <a href={`/categories/${slug}`}>{cat.name}</a>
+              </h3>
+              <p class="category-description">{cat.description}</p>
+              <p class="category-count">{posts.length} artikel</p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <AdSlot slot="footer" label="Iklan footer" />
+</BaseLayout>

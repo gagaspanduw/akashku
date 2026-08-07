@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { CATEGORIES } from '../../consts';
+
+const allPosts = (await getCollection('news', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+const url = Astro.url;
+const selectedCategory = url.searchParams.get('category') as keyof typeof CATEGORIES | null;
+
+const filtered = selectedCategory
+  ? allPosts.filter((p) => p.data.category === selectedCategory)
+  : allPosts;
+---
+
+<BaseLayout title="Semua Berita" description="Daftar lengkap berita teknologi dan web3 Indonesia">
+  <section class="container">
+    <header class="page-header">
+      <h1>Semua Berita</h1>
+      <p class="page-subtitle">Arsip lengkap artikel Akashku, diurutkan dari yang terbaru.</p>
+    </header>
+
+    <nav class="filter-bar" aria-label="Filter kategori">
+      <a href="/news" class:list={['filter-chip', { active: !selectedCategory }]}>Semua</a>
+      {
+        Object.entries(CATEGORIES).map(([slug, cat]) => (
+          <a
+            href={`/news?category=${slug}`}
+            class:list={['filter-chip', { active: selectedCategory === slug }]}
+            style={`--cat-color: ${cat.color}`}
+          >
+            {cat.name}
+          </a>
+        ))
+      }
+    </nav>
+
+    {
+      filtered.length === 0 ? (
+        <p class="empty-state">Belum ada artikel di kategori ini. Cek lagi besok.</p>
+      ) : (
+        <div class="post-grid">
+          {filtered.map((post) => <PostCard post={post} />)}
+        </div>
+      )
+    }
+
+    <AdSlot slot="inline" label="Iklan tengah" />
+  </section>
+</BaseLayout>

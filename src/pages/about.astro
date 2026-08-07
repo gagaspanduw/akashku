@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+  title="Tentang"
+  description={`Tentang ${SITE.name} — siapa kami dan kenapa kami menulis tentang tech & web3 Indonesia.`}
+>
+  <section class="container about-page">
+    <header class="page-header">
+      <h1>Tentang {SITE.name}</h1>
+    </header>
+
+    <div class="prose">
+      <p>
+        <strong>{SITE.name}</strong> adalah situs berita harian yang merangkum perkembangan teknologi, AI,
+        dan web3 dari sudut pandang Indonesia. Kami fokus pada apa yang relevan untuk pembaca lokal —
+        adopsi teknologi di Indonesia, kebijakan OJK untuk kripto, startup lokal, dan pergerakan pasar
+        regional Asia Tenggara.
+      </p>
+
+      <h2>Kenapa "akashku"?</h2>
+      <p>
+        "Akash" berarti langit dalam bahasa Sansekerta. "Ku" adalah "milikku" dalam bahasa Indonesia
+        sehari-hari. <em>Akashku</em> — langitku. Kami melihat industri teknologi dari atas, lalu
+        merangkumnya untuk kamu.
+      </p>
+
+      <h2>Bagaimana kami bekerja</h2>
+      <p>
+        Konten situs ini dihasilkan dengan bantuan AI dan dikurasi oleh tim. Setiap artikel
+        mencantumkan sumber asli (jika berasal dari rilis pers atau berita lain) dan diberi tag
+        kategori yang jelas: <strong>tech</strong>, <strong>web3</strong>, atau <strong>ai</strong>.
+      </p>
+      <p>
+        Kami tidak membuat berita fiktif. Jika ada kekeliruan, hubungi kami di
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> dan kami akan koreksi secepatnya.
+      </p>
+
+      <h2>Untuk siapa situs ini</h2>
+      <ul>
+        <li>Developer Indonesia yang ingin update tren web3 &amp; AI</li>
+        <li>Indie hacker dan founder startup lokal</li>
+        <li>Penikmat kripto yang butuh ringkasan pergerakan pasar</li>
+        <li>Siapa saja yang penasaran dengan langit teknologi Indonesia</li>
+      </ul>
+
+      <h2>Kontak</h2>
+      <p>
+        Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+        Twitter: <a href="https://twitter.com/akashku">@{SITE.twitter}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

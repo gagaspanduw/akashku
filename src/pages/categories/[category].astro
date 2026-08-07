@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { CATEGORIES } from '../../consts';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () => {
+  return Object.keys(CATEGORIES).map((slug) => ({
+    params: { category: slug },
+    props: { slug: slug as keyof typeof CATEGORIES },
+  }));
+}) satisfies GetStaticPaths;
+
+const { slug } = Astro.props;
+const cat = CATEGORIES[slug];
+
+const posts = (await getCollection('news', ({ data }) => data.category === slug && !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+---
+
+<BaseLayout
+  title={`Berita ${cat.name}`}
+  description={cat.description}
+>
+  <section class="container">
+    <header class="page-header" style={`--cat-color: ${cat.color}`}>
+      <p class="page-eyebrow">Kategori</p>
+      <h1 class="page-title">{cat.name}</h1>
+      <p class="page-subtitle">{cat.description}</p>
+    </header>
+
+    {
+      posts.length === 0 ? (
+        <p class="empty-state">Belum ada artikel di kategori ini. Cek lagi besok.</p>
+      ) : (
+        <div class="post-grid">
+          {posts.map((post) => <PostCard post={post} />)}
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

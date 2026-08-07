@@ -1,0 +1,51 @@
+---
+import { CATEGORIES } from '../consts';
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  post: CollectionEntry<'news'>;
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+const { data, id } = post;
+const slug = id;
+const url = `/news/${slug}`;
+const cat = CATEGORIES[data.category];
+const dateFormatted = data.pubDate.toLocaleDateString('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<article class:list={['post-card', { featured }]}>
+  <a href={url} class="post-card-link" aria-label={data.title}>
+    {
+      data.image && (
+        <div class="post-card-image">
+          <img src={data.image} alt={data.imageAlt || data.title} loading="lazy" />
+        </div>
+      )
+    }
+    <div class="post-card-body">
+      <div class="post-card-meta">
+        <span class="post-card-category" style={`--cat-color: ${cat.color}`}>
+          {cat.name}
+        </span>
+        <time datetime={data.pubDate.toISOString()}>{dateFormatted}</time>
+      </div>
+      <h2 class="post-card-title">{data.title}</h2>
+      <p class="post-card-excerpt">{data.description}</p>
+      {
+        data.tags.length > 0 && (
+          <div class="post-card-tags">
+            {data.tags.slice(0, 3).map((tag) => (
+              <span class="tag">#{tag}</span>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </a>
+</article>

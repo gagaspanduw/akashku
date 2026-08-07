@@ -1,0 +1,68 @@
+---
+import { SITE, SOCIAL, CATEGORIES } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-heading">{SITE.name}</h3>
+        <p class="footer-text">{SITE.tagline}</p>
+        <p class="footer-text">
+          Berita tech & web3 Indonesia, dikurasi dan dirangkum untuk pembaca lokal.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Kategori</h3>
+        <ul class="footer-list">
+          {
+            Object.entries(CATEGORIES).map(([slug, cat]) => (
+              <li>
+                <a href={`/categories/${slug}`}>{cat.name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Halaman</h3>
+        <ul class="footer-list">
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/news">Semua Berita</a></li>
+          <li><a href="/about">Tentang</a></li>
+          <li><a href="/rss.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Ikuti</h3>
+        <ul class="footer-list footer-social">
+          {
+            SOCIAL.map((item) => (
+              <li>
+                <a href={item.href} rel="noopener">
+                  {item.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="footer-text">
+          Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        &copy; {year} {SITE.name}. Hak cipta dilindungi.
+      </p>
+      <p class="footer-disclaimer">
+        Konten dihasilkan dengan bantuan AI dan dikurasi. Sumber dicantumkan bila tersedia.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,43 @@
+name: Daily Publish
+
+on:
+  schedule:
+    # Run every day at 08:00 UTC = 15:00 WIB / 16:00 WITA
+    - cron: '0 8 * * *'
+  workflow_dispatch: # allow manual trigger
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate articles
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: npm run schedule
+
+      - name: Commit and push
+        run: |
+          git config user.name "akashku-bot"
+          git config user.email "bot@akashku.my.id"
+          git add src/content/
+          if git diff --cached --quiet; then
+            echo "No new content to commit"
+            exit 0
+          fi
+          git commit -m "content: scheduled publish $(date +%Y-%m-%d)"
+          git push

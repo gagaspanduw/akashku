@@ -1,0 +1,13 @@
+---
+export interface Props {
+  content: string;
+  wordsPerMinute?: number;
+}
+
+const { content, wordsPerMinute = 220 } = Astro.props;
+const text = content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const words = text.split(' ').filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / wordsPerMinute));
+---
+
+<span class="reading-time">{minutes} menit baca</span>

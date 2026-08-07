@@ -1,0 +1,106 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Newsletter from '../components/Newsletter.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import ReadingTime from '../components/ReadingTime.astro';
+import { CATEGORIES, SITE } from '../consts';
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  post: CollectionEntry<'news'>;
+  body: string; // raw markdown body for reading time calc
+}
+
+const { post, body } = Astro.props;
+const { data } = post;
+const cat = CATEGORIES[data.category];
+const url = `/news/${post.id}`;
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  image={data.image}
+  imageAlt={data.imageAlt}
+  type="article"
+  pubDate={data.pubDate}
+  updatedDate={data.updatedDate}
+  author={data.author}
+  tags={data.tags}
+>
+  <article class="post">
+    <header class="post-header container">
+      <nav class="post-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="/news">Berita</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/categories/${data.category}`} style={`color: ${cat.color}`}>{cat.name}</a>
+      </nav>
+
+      <h1 class="post-title">{data.title}</h1>
+      <p class="post-description">{data.description}</p>
+
+      <div class="post-meta">
+        <span class="post-author">oleh <strong>{data.author}</strong></span>
+        <span class="post-meta-sep" aria-hidden="true">·</span>
+        <FormattedDate date={data.pubDate} />
+        <span class="post-meta-sep" aria-hidden="true">·</span>
+        <ReadingTime content={body} />
+        {
+          data.updatedDate && (
+            <>
+              <span class="post-meta-sep" aria-hidden="true">·</span>
+              <span class="post-updated">
+                Diperbarui <FormattedDate date={data.updatedDate} />
+              </span>
+            </>
+          )
+        }
+      </div>
+
+      {
+        data.image && (
+          <figure class="post-hero">
+            <img src={data.image} alt={data.imageAlt || data.title} />
+            {data.imageAlt && <figcaption>{data.imageAlt}</figcaption>}
+          </figure>
+        )
+      }
+    </header>
+
+    <div class="post-content container">
+      <AdSlot slot="inline" label="Iklan dalam artikel" />
+
+      <slot />
+
+      <AdSlot slot="inline" format="rectangle" label="Iklan akhir artikel" />
+    </div>
+
+    <footer class="post-footer container">
+      {
+        data.tags.length > 0 && (
+          <div class="post-tags">
+            <span class="post-tags-label">Tag:</span>
+            {data.tags.map((tag) => (
+              <a href={`/tags/${tag}`} class="tag">
+                #{tag}
+              </a>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        data.source && (
+          <p class="post-source">
+            Sumber: <a href={data.source} rel="noopener noreferrer" target="_blank">{data.source}</a>
+          </p>
+        )
+      }
+
+      <Newsletter />
+    </footer>
+  </article>
+</BaseLayout>

@@ -1,0 +1,38 @@
+{
+  "name": "akashku-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Akashku - tech & web3 news for Indonesia, built with Astro and AI-generated markdown content",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "generate": "node scripts/generate-content.mjs",
+    "generate:batch": "node scripts/generate-content.mjs --batch 5",
+    "schedule": "node scripts/scheduled-publish.mjs",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=akashku --commit-dirty=true",
+    "deploy:first": "npm run build && wrangler pages deploy dist --project-name=akashku",
+    "deploy:prod": "npm run build && wrangler pages deploy dist --project-name=akashku --branch=main",
+    "cf:login": "wrangler login",
+    "cf:whoami": "wrangler whoami",
+    "cf:domain:add": "wrangler pages domain add akashku.my.id akashku",
+    "cf:open": "wrangler pages project view akashku"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.0.3",
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.1.1",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "wrangler": "^3.99.0"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

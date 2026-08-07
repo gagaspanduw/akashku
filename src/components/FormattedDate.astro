@@ -1,0 +1,18 @@
+---
+export interface Props {
+  date: Date;
+  format?: 'long' | 'short' | 'iso';
+}
+
+const { date, format = 'long' } = Astro.props;
+
+const formatted = (() => {
+  if (format === 'iso') return date.toISOString();
+  if (format === 'short') {
+    return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+})();
+---
+
+<time datetime={date.toISOString()}>{formatted}</time>

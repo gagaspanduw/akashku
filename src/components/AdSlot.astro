@@ -1,0 +1,61 @@
+---
+export interface Props {
+  slot: 'header' | 'inline' | 'sidebar' | 'footer';
+  format?: 'auto' | 'fluid' | 'rectangle';
+  label?: string;
+}
+
+const { slot, format = 'auto', label } = Astro.props;
+
+// AdSense is only loaded if PUBLIC_ADSENSE_ID is set at build time.
+// This keeps the site clean for non-monetized periods and before approval.
+const adsenseId = import.meta.env.PUBLIC_ADSENSE_ID;
+---
+
+{adsenseId ? (
+  <div class:list={['ad-slot', `ad-slot-${slot}`]} aria-label={label ?? 'Advertisement'}>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={adsenseId}
+      data-ad-slot={slot}
+      data-ad-format={format}
+      data-full-width-responsive="true"
+    />
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+) : (
+  <div class:list={['ad-slot', `ad-slot-${slot}`, 'ad-placeholder']} aria-label={label ?? 'Ad placeholder'}>
+    <span class="ad-label">Advertisement</span>
+    <span class="ad-hint">Set PUBLIC_ADSENSE_ID in .env to enable</span>
+  </div>
+)}
+
+<style>
+  .ad-slot {
+    margin: 1.5rem auto;
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .ad-placeholder {
+    background: var(--color-bg-muted);
+    border: 1px dashed var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+  .ad-label {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+  .ad-hint {
+    opacity: 0.7;
+  }
+</style>

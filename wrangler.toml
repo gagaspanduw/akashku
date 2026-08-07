@@ -1,0 +1,9 @@
+name = "akashku"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "./dist"
+
+# Cloudflare Pages project config
+# https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+
+# Custom domain handled via Cloudflare dashboard after first deploy
+# or via: wrangler pages domain add akashku.my.id akashku
